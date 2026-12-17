@@ -3,7 +3,7 @@
 # Comprehensive validation test suite for getBamDepth
 
 CONDA="${1:-conda}"
-ENV_NAME="${2:-getbamdepth}"
+ENV_NAME="${2:-bd-env}"
 SCRIPT="./getBamDepth"
 DATA_DIR="tests/data"
 OUTPUT_DIR="/tmp/getBamDepth-validation-tests"
