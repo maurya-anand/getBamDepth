@@ -1,7 +1,8 @@
 # getBamDepth
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20460474.svg?v=20260529)](https://doi.org/10.5281/zenodo.20460474)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.13356788-blue)](https://doi.org/10.5281/zenodo.13356788)
 [![publish](https://img.shields.io/github/actions/workflow/status/maurya-anand/getBamDepth/release.yml)](https://github.com/maurya-anand/getBamDepth/releases)
+[![bio.tools](https://img.shields.io/badge/bio.tools-getbamdepth-%23007C82)](https://bio.tools/getbamdepth)
 
 This tool calculates the average depth of coverage for regions in a BED file. The depth can come from a BAM or CRAM file using samtools, or from a pre-calculated depth file. For each region, it also counts the bases that meet the depth thresholds you choose.
 
