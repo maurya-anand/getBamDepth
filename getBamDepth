@@ -146,7 +146,8 @@ for my $chr (keys %regions_by_chr) {
 
 my $depth_fh = open_depth_fh($input_bam, $input_bed, $input_depth, $threads);
 process_depth_stream($depth_fh, \@regions, \%regions_by_chr, \@thresholds);
-close $depth_fh;
+my $depth_fh_closed = close $depth_fh;
+fatal("samtools depth failed: exit status " . ($? >> 8)) if $input_bam && !$depth_fh_closed;
 
 my $out_fh;
 if ($output_file) {
@@ -190,6 +191,7 @@ sub process_depth_stream {
     my ($depth_fh, $regions_ref, $regions_by_chr_ref, $thresholds_ref) = @_;
     my %next_region_idx;
     my %active_regions;
+    my %last_pos;
     my $last_logged_region_idx;
 
     while (my $line = <$depth_fh>) {
@@ -204,6 +206,10 @@ sub process_depth_stream {
         fatal("Depth file format error: position must be a positive integer") unless $pos =~ /^\d+$/ && $pos > 0;
         fatal("Depth file format error: depth must be a non-negative integer") unless $depth =~ /^\d+$/;
         next unless exists $regions_by_chr_ref->{$chr};
+
+        fatal("Depth input is not position-sorted: $chr:$pos follows $chr:$last_pos{$chr}")
+            if defined $last_pos{$chr} && $pos <= $last_pos{$chr};
+        $last_pos{$chr} = $pos;
 
         my $region_indexes = $regions_by_chr_ref->{$chr};
         my $next_idx = $next_region_idx{$chr} // 0;
