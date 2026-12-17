@@ -2,9 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.1] - 2026-12-17
+
+### Fixed
+
+- `samtools depth` failures are now detected. A failed or missing `samtools` previously produced a full table of zero-coverage rows and exit status 0. The run now stops with an error before any output is written.
+- Depth input that is not position-sorted is now rejected. Out-of-order positions were previously discarded without warning, which understated the coverage counts for any interval they belonged to.
+
 ## [2.0.0] - 2026-06-01
 
-## Added
+### Added
 
 - Official [documentation](https://getbamdepth.readthedocs.io).
 
@@ -54,8 +61,6 @@ All notable changes to this project will be documented in this file.
 - Default thread selection now uses detected CPU count minus two, with a minimum of one thread.
 - The configured thread count is now passed to `samtools depth`.
 - `samtools depth` now uses the user BED file directly to reduce the calculation time.
-- Average depth now includes zero-depth positions for full-region accuracy.
-- Coverage calculation now streams depth data instead of loading the full depth file into memory.
 
 ## [1.0.0] - 2023-07-04
 
